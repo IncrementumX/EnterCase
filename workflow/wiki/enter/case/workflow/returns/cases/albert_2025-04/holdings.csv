@@ -1,0 +1,14 @@
+holding,wrapper,scope,reported_value_brl,allocation_pct,quantity,last_price_brl,applied_brl,quote_date,application_date,maturity_date,market_rate,pages
+LREN3,stock,invested,27812.04,8.91,1642.0,16.94,,,,,,p1+p4
+MRFG3,stock,invested,15432.89,4.94,1504.0,10.26,,,,,,p1+p4
+ARZZ3,stock,invested,10923.72,3.50,193.0,56.58,,,,,,p1+p4
+HAPV3,stock,invested,6143.14,1.97,1547.0,3.97,,,,,,p1+p4
+Riza Lotus Plus Advisory FIC FIRF REF DI CP,fund,invested,96178.73,30.81,,,83267.36,2024-04-04,,,,p2+p5
+Brave I FIC FIM CP,fund,invested,72567.43,23.24,,,60940.01,2024-04-04,,,,p2+p5
+Trend Investback FIC FIRF Simples,fund,invested,305.44,0.10,,,263.29,2024-04-05,,,,p2+p5
+Truxt Long Bias Advisory FIC FIM,fund,invested,12522.05,4.01,,,14250.00,2024-04-04,,,,p2+p5
+STK Long Biased FIC FIA,fund,invested,9745.97,3.12,,,11400.00,2024-04-04,,,,p2+p5
+Constellation Institucional Advisory FIC FIA,fund,invested,8475.02,2.71,,,11400.00,2024-04-04,,,,p2+p5
+Ibiuna Hedge ST Advisory FIC FIM,fund,invested,11601.02,3.72,,,8674.51,2024-04-04,,,,p2+p5
+CDB BANCO C6 CONSIGNADO S.A. - SET/2024,fixed_income,invested,40478.75,12.97,,,30000.00,,2021-09-06,2024-09-05,"IPC-A +5,45%",p3+p6
+Saldo Disponível,cash,cash,74672.62,,,,,,,,,p1

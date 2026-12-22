@@ -1,0 +1,201 @@
+@page { size:A4 portrait; margin:0 }
+* {box-sizing:border-box; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+html,body {padding:0;margin:0; background:#edf0f3; color:#131313; font:400 9.55pt/1.2 Roboto,Arial,sans-serif}
+h1,h2,h3,p,table,th,td {padding:0;margin:0}
+table {border-collapse:collapse;font:inherit}
+th,strong,b {font-weight:700}
+.paper {width:210mm;min-height:296.65mm;display:flex;flex-direction:column;margin:12pt auto;background:#fff;box-shadow:0 1pt 7pt #10203017}
+.paper + .paper {break-before:page}
+.paper > :is(.page-one,.page-two),.folio,.endnotes {margin-inline:14mm}
+.mast {background:#000;color:#fff;min-height:33pt;display:flex;align-items:center;padding:0 14mm;gap:9.6pt}
+.mast svg {width:19.85pt;height:17.9pt;flex:none}
+.period {font-size:11.6pt;white-space:nowrap}
+.period b {font-size:10.9pt;color:#ffc000}
+.mast .sep {color:#a6a6a6;padding:0 2.8pt}
+.details {margin-left:auto;text-align:right;color:#ececec;font-size:9.25pt}
+.details strong {font-size:9.45pt;color:white}
+.endnotes {margin-top:auto;border-top:.48pt solid #616161;font:400 7.17pt/11.2pt Roboto;color:#3b3b3b;padding-top:3.25pt}
+.endnotes sup {vertical-align:super;font-size:5.28pt;line-height:0;color:#202020;font-weight:700}
+.folio {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;color:#515355;font-size:7.35pt;line-height:10pt;padding-top:9.8pt;padding-bottom:25.9pt}
+.folio > b {font-size:8.15pt;color:#131313}
+.folio > span:last-child {text-align:right}
+.sheet-one .folio {padding-top:10.95pt;font-size:7.1pt}
+.sheet-two .folio {margin-top:auto;position:relative;border-top:.5pt solid #b6b8ba}
+.sheet-two .folio::before {content:"";position:absolute;left:0;top:-.8pt;width:36pt;border-top:1.35pt solid #f5b500}
+@media print {
+ html,body {background:white}
+ .paper {margin:0;box-shadow:none}
+}
+
+/* Position and performance */
+.page-one { color: #121212; }
+.page-one sup { font-size: .69em; font-weight: 400; margin-left: .55pt; line-height: 0; vertical-align: 3pt; }
+.page-one .portfolio-summary { display: grid; grid-template-columns: 44.28% 50.31%; justify-content: space-between; border-bottom: .56pt solid #d0d1d2; }
+.page-one .portfolio-summary h2 { font-size: 9.07pt; line-height: 12pt; height: 21.4pt; padding-top: 6.6pt; border-bottom: .56pt solid #101010; }
+.page-one .portfolio-summary dl, .page-one .portfolio-summary dt, .page-one .portfolio-summary dd { margin: 0; padding: 0; }
+.page-one .portfolio-summary dl { font-size: 8.5pt; line-height: 1.1; }
+.page-one .portfolio-summary dl > div { display: flex; justify-content: space-between; align-items: center; }
+.page-one .portfolio-summary dd { font-size: 9.63pt; }
+.page-one .closing-position dl { padding-top: 3.15pt; }
+.page-one .closing-position dl > div { min-height: 19.25pt; }
+.page-one .closing-position dl > div + div { border-top: .56pt solid #d0d1d2; }
+.page-one .monthly-return dl { padding-top: 3.15pt; }
+.page-one .monthly-return dl > div { min-height: 13.6pt; }
+.page-one .monthly-return dd { display: flex; align-items: center; width: 61.14%; justify-content: space-between; font-size: 9.07pt; }
+.page-one .monthly-return .bar { display: block; width: 72.49%; height: 5.67pt; }
+.page-one .monthly-return .bar::before { content: ""; display: block; height: 100%; width: var(--share); background: #bfc1c2; }
+.page-one .monthly-return dl > div:nth-child(1) .bar::before { background: #ffc000; }
+.page-one .monthly-return dl > div:nth-child(2) .bar::before { background: #101010; }
+.page-one .portfolio-overview { padding-top: 13.4pt; font-size: 9.6pt; line-height: 13.25pt; }
+.page-one .portfolio-overview .greeting + p { margin-top: 3.35pt; }
+.page-one .portfolio-overview h2 { font-size: 10.6pt; line-height: 13.25pt; margin-top: 6.6pt; }
+.page-one .portfolio-overview h2 + p { margin-top: 5.8pt; }
+.page-one .portfolio-overview p + p { margin-top: 5.2pt; }
+.page-one .performance-title { margin: 13.3pt 0 5.65pt; font-size: 10.65pt; line-height: 13.25pt; }
+.page-one .performance { width: 100%; table-layout: fixed; font-size: 8pt; line-height: 9pt; }
+.page-one .performance th, .page-one .performance td { padding: 0 4.8pt; vertical-align: middle; text-align: right; font-weight: inherit; }
+.page-one .performance th:first-child { text-align: left; }
+.page-one .performance thead { font-size: 7.7pt; line-height: 8.2pt; font-weight: 700; background: #131313; color: white; }
+.page-one .performance thead tr { height: 22.8pt; }
+.page-one .performance thead th { vertical-align: bottom; padding-bottom: 4pt; }
+.page-one .performance tbody tr, .page-one .performance tfoot tr { height: 17.4pt; }
+.page-one .performance tbody tr.position { height: 14.4pt; }
+.page-one .performance .position th { padding-left: 12.8pt; padding-right: 1.1pt; letter-spacing: -.085pt; }
+.page-one .performance .position.grouped th { padding-left: 14.8pt; }
+.page-one .performance .position td:nth-last-child(3) { color: #818181; }
+.page-one .performance .asset-class, .page-one .performance .asset-group, .page-one .performance .portfolio-total { font-weight: 700; font-size: 8.15pt; }
+.page-one .performance .asset-class { background: #fff3cd; }
+.page-one .performance tbody tr.asset-group { background: #e2e4e6; height: 15.1pt; box-shadow: inset 0 .3pt #b9bdc0, inset 0 -.3pt #b9bdc0; }
+.page-one .performance .asset-group th { padding-left: 9.2pt; }
+.page-one .performance :is(.position, .cash) > * { border-bottom: .3pt solid #dadbdc; }
+.page-one .performance .portfolio-total { background: #f2f3f4; border-top: .65pt solid #121212; border-bottom: .35pt solid #dadbdc; }
+.page-one .performance .portfolio-total:last-child { border-top: none; border-bottom: .7pt solid #121212; }
+.page-one .performance-source { font-size: 7.2pt; line-height: 9pt; color: #404040; margin-top: 10.5pt; }
+
+/* Forecast, proposals and portfolio allocation */
+.page-two h2 {font-size:10.9pt;line-height:13pt;font-weight:700}
+.page-two h3 {font-size:10.25pt;line-height:12pt;font-weight:700}
+.page-two section {break-inside:avoid}
+.page-two .market {padding-top:5.6pt}
+.page-two .market p {font-size:9.65pt;letter-spacing:.048pt;line-height:13pt;margin-top:5.4pt}
+.page-two table {width:100%;table-layout:fixed;font-variant-numeric:tabular-nums;line-height:1.13}
+.page-two th,.page-two td {padding:0 4.55pt;text-align:right;vertical-align:middle}
+.page-two th:first-child {text-align:left}
+.page-two thead {font-size:7.6pt;background:#161616;color:#fff}
+.page-two tbody {font-size:8.05pt}
+.page-two tbody th {font-weight:400}
+.page-two tr {break-inside:avoid}
+.page-two tbody tr > * {border-bottom:.4pt solid #d5d8db}
+.page-two tbody tr:last-child > * {border-bottom:.65pt solid #131313}
+.page-two .reference {font-size:7.22pt;line-height:9pt;margin-top:5.1pt;color:#424242}
+.page-two .forecast {margin-top:7.7pt}
+.page-two .forecast h3 {font-size:9.85pt}
+.page-two .forecast table {margin-top:5.1pt}
+.page-two .forecast thead tr {height:16.25pt}
+.page-two .forecast tbody tr {height:13.15pt}
+.page-two .forecast tbody th {font-size:7.97pt}
+.page-two .forecast tr>.estimate {background:linear-gradient(#bdc2c6,#bdc2c6) 14.5pt center / .5pt 100% no-repeat}
+.page-two .forecast thead th.estimate {background:linear-gradient(#858585,#858585) 14.5pt center/0.45pt 65% no-repeat}
+.page-two .forecast .reference {display:flex;justify-content:space-between}
+.page-two .forecast .reference span:last-child {font-size:7.16pt}
+.page-two .suggestions {margin-top:9.35pt}
+.page-two .suggestions .intro {margin:3pt 0 5pt}
+.page-two .suggestions thead {font-size:8.15pt}
+.page-two .suggestions thead tr {height:16.8pt}
+.page-two .suggestions tbody tr {height:27pt;font-size:8.5pt;line-height:10.5pt}
+.page-two .suggestions tbody tr:nth-child(even) {background:#f2f3f4}
+.page-two .suggestions tr>:nth-child(2) {text-align:left}
+.page-two .suggestions tbody td:nth-child(2) {font-size:8.85pt}
+.page-two .suggestions tbody td span {display:block;font-size:8.07pt;color:#424242}
+.page-two .suggestions tr>:last-child {text-align:left;padding-left:14pt}
+.page-two .suggestions table+.reason {margin-top:5pt}
+.page-two .suggestions h3 {margin:9.5pt 0 3.8pt}
+.page-two .suggestions p {font-size:9.45pt;line-height:12pt}
+.page-two .suggestions p+p {margin-top:4pt}
+.page-two .allocation {margin-top:6.15pt}
+.page-two .allocation-heading {display:flex;align-items:baseline;justify-content:space-between;font-size:7.45pt;line-height:9pt}
+.page-two .allocation table {margin-top:5.35pt}
+.page-two .allocation thead tr {height:16.6pt}
+.page-two .allocation tbody tr {height:15.12pt}
+.page-two .allocation thead {font-size:7.52pt}
+.page-two .allocation thead th:last-child {font-size:7.35pt}
+.page-two .allocation tbody td {font-size:8.04pt}
+.page-two .allocation tbody th {font-size:8.18pt}
+.page-two .allocation tr>:nth-child(5) {text-align:center}
+.page-two .allocation tbody tr>:is(:nth-child(4),:last-child) {font-size:7.95pt}
+.page-two .allocation thead i {display:inline-block;vertical-align:middle;box-sizing:border-box;margin-right:4pt}
+.page-two .allocation .today,.page-two .allocation .after {width:5.1pt;height:5.1pt;border-radius:50%;border:0.65pt solid #fff}
+.page-two .allocation .today {background:#fff}
+.page-two .allocation .band {width:8.7pt;height:1.8pt;background:#ffd36a}
+/* All rows use the same scale. */
+.page-two .range {
+  --axis:45;
+  --from:calc(100% * var(--initial) / var(--axis));
+  --to:calc(100% * var(--projected) / var(--axis));
+  position:relative;display:block;width:90pt;max-width:100%;height:0.59pt;margin:auto;background:#cbcfd0
+}
+.page-two .range i,.page-two .range b,.page-two .range::before,.page-two .range::after {display:block;position:absolute;top:50%;transform:translateY(-50%)}
+.page-two .range i {left:calc(100% * var(--low) / var(--axis));width:calc(100% * (var(--high) - var(--low)) / var(--axis));height:5.55pt;background:#ffeaac;outline:0.43pt solid #d9aa24;outline-offset:-0.43pt}
+.page-two .range b {left:min(var(--from),var(--to));right:calc(100% - max(var(--from),var(--to)));height:0.83pt;background:#131313}
+.page-two .range::before,.page-two .range::after {content:"";transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.page-two .range::before {left:var(--to);background:white;border:0.78pt solid #131313;width:6.85pt;height:6.85pt;box-sizing:border-box}
+.page-two .range::after {left:var(--from);background:#131313;width:3.82pt;height:3.82pt}
+.page-two .signoff {margin-top:9.35pt;font-size:9.55pt;line-height:12pt}
+.page-two .signoff p:nth-child(2) {margin-top:8pt}
+.page-two .signoff p:nth-child(3) {margin-top:8.3pt;font-size:9.6pt}
+
+.paper>* {flex:none}
+.mast .details,.performance th:first-child,.allocation tbody th,.suggestions tbody th,p {overflow-wrap:anywhere}
+.mast .details {padding-block:2pt}
+.page-one .portfolio-summary h2 {height:auto;min-height:21.4pt}
+.page-one .monthly-return .bar::before {margin-left:var(--offset)}
+.page-one .monthly-return dt {max-width:39%}
+.page-one .monthly-return dd {gap:5pt}
+.page-one .monthly-return .bar {max-width:70%}
+.page-one .performance td {white-space:nowrap}
+.page-one .performance th:not(:first-child),.page-one .performance td {padding-inline:2.5pt 4.5pt}
+.page-one .performance .position th {padding-block:1pt;letter-spacing:-.16pt}
+.page-two .forecast .reference {gap:6pt}
+.page-two .forecast .reference span:last-child {white-space:nowrap}
+.page-two .suggestions .amount {padding-left:1pt;white-space:nowrap;font-size:8.7pt}
+.page-two .suggestions tbody tr>* {padding-block:2pt}
+.page-two .allocation td {white-space:nowrap}
+.page-two .allocation .current .range::before,.page-two .allocation .current .range b {display:none}
+.page-two .allocation .comparison {text-align:center}
+.page-two .allocation-heading span {text-align:right}
+.page-two .allocation .reference {line-height:9.2pt}
+.page-two .allocation .reference a {color:inherit}
+.paper .folio span:first-child {white-space:nowrap}
+.paper .folio .period-end {font-size:7.1pt}
+.paper .endnotes {line-height:9pt}
+.paper a {color:inherit;text-decoration-color:#aaa;white-space:normal;overflow-wrap:anywhere}
+.paper .page-two .market p {letter-spacing:normal}
+.paper .page-two .allocation .band {color:inherit}
+.paper .page-two .allocation .current tr>:nth-child(5) {text-align:right}
+.paper .page-two .allocation .current tr>.comparison {text-align:center}
+.paper:not(.normal) .page-one .portfolio-overview {padding-top:8pt;line-height:12pt}
+.paper:not(.normal) .page-one .performance-title {margin-top:8pt}
+.paper:not(.normal) .page-one .performance .position {height:13.2pt}
+.paper:not(.normal) .page-two .market p {line-height:12.25pt;margin-top:4pt}
+.paper:not(.normal) .page-two section+section,.paper:not(.normal) .signoff {margin-top:5pt}
+.paper:not(.normal) .page-two .suggestions h3 {margin:5pt 0 2pt}
+.paper:not(.normal) .page-two .suggestions .intro {margin:2pt 0 3pt}
+.paper:not(.normal) .page-two .suggestions table+.reason {margin-top:3.5pt}
+.paper:not(.normal) .page-two .suggestions p {line-height:11.3pt}
+.paper:not(.normal) .page-two .suggestions p+p {margin-top:2pt}
+.paper:not(.normal) .page-two .suggestions tbody tr {height:26pt;line-height:10pt}
+.paper:not(.normal) .page-two .allocation tbody tr {height:14pt}
+.paper:not(.normal) .folio {padding-top:6pt;padding-bottom:18pt}
+.tight .page-one .performance tbody tr,.tight .page-one .performance tfoot tr {height:13pt}
+.tight .page-one .performance tbody tr.position {height:12pt}
+.tight .page-two .forecast tbody tr,.tight .page-two .allocation tbody tr {height:11.5pt}
+.tight .page-two .forecast table,.tight .page-two .allocation table {margin-top:2.5pt}
+.tight .page-two .suggestions tbody tr>* {padding-block:1.5pt}
+.tight .page-two .suggestions tbody tr {height:22pt}
+.tight .page-two thead tr {height:14pt}
+.tight .page-two .signoff p:nth-child(2) {margin-top:5pt}
+.tight .page-two .signoff p:nth-child(3) {margin-top:3pt}
+.tight .page-two .signoff {line-height:11pt}
+.tight .page-two .market p,.tight .page-two .suggestions p {line-height:11pt}
+.tight .page-two .reference {margin-top:2pt}
+.tight .folio {padding-top:4pt;padding-bottom:12pt}

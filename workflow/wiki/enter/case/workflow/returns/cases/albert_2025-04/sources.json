@@ -1,0 +1,80 @@
+{
+  "archives": [
+    {
+      "file": "COTAHIST_D05042024.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D05042024.ZIP",
+      "sha256": "3073682cf9a42e7c57716aef4c236f18f567bfbb45ff29023db71e2d54a6b07e",
+      "bytes": 282225
+    },
+    {
+      "file": "COTAHIST_D06052025.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D06052025.ZIP",
+      "sha256": "4b6d7616ded0081ad9def93a9f6caec144cb37c612f5992528aa9fe2f0c57b91",
+      "bytes": 342461
+    },
+    {
+      "file": "COTAHIST_D07042025.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D07042025.ZIP",
+      "sha256": "a5c9682ada87e6b1cfcae96688bcf35c986b64704d987ce643cd684254e8bd6e",
+      "bytes": 375053
+    },
+    {
+      "file": "COTAHIST_D07052025.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D07052025.ZIP",
+      "sha256": "0f4d68dad2831ce371727e90bf302c8ab543a2d9b877c853f82926d022ce8a59",
+      "bytes": 342160
+    },
+    {
+      "file": "COTAHIST_D30042025.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D30042025.ZIP",
+      "sha256": "ec0bcc40c08dab1d53de724494acd27f3bd2af080cde4b880480dfed3bf2a85d",
+      "bytes": 353306
+    },
+    {
+      "file": "COTAHIST_D31032025.ZIP",
+      "url": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D31032025.ZIP",
+      "sha256": "7e7de187c03ce5493dd96a7109b8196406b62790ca74e04d490047b09d0b2a3b",
+      "bytes": 408125
+    },
+    {
+      "file": "fi_entrega_documento_202503.zip",
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202503.zip",
+      "sha256": "bbfc6bde14f910dc00f92b3081ee119f9a29d6b6b6a27e0515b4b03a63ebe6cc",
+      "bytes": 18643589
+    },
+    {
+      "file": "fi_entrega_documento_202504.zip",
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202504.zip",
+      "sha256": "4635c507b1a6a051f90ac03836052eda659acc4f31b1e50422ac49ae77595629",
+      "bytes": 25448785
+    },
+    {
+      "file": "fi_entrega_documento_202505.zip",
+      "url": "https://dados.cvm.gov.br/dados/FI/DOC/ENTREGA/DADOS/fi_entrega_documento_202505.zip",
+      "sha256": "371e64963d21e8ecfac0a7b1b06812192dc7d15a7f740aaa272bf5476a0f5ad2",
+      "bytes": 21773420
+    }
+  ],
+  "local_extracts": [
+    {
+      "path": "prototypes/validation/data/fund_quotes.csv",
+      "sha256_lf": "a2f217ed14b5ee9b1e8ca482b0902a5f5b97c6e0e0ab33013353f0a413dd990c"
+    },
+    {
+      "path": "prototypes/validation/data/fund_monthly_returns.csv",
+      "sha256_lf": "44a359a8af09c99f48c0deb0d298e2f96d09a42808aaa575cc7c19ceb71820ba"
+    },
+    {
+      "path": "data/cdi_daily.csv",
+      "sha256_lf": "c272b314448cd83327e1c7603c95665667527895c7663495a5473f41c47ba894"
+    },
+    {
+      "path": "data/ipca_monthly.csv",
+      "sha256_lf": "1573b021a8aa3040b2b89d4a363d87cb2c4b53c55397089125709c1bfff37dd1"
+    },
+    {
+      "path": "data/ibovespa_daily.csv",
+      "sha256_lf": "7475fd97cc65d60497973f7cace82a3151fe2cfe44866c70585a31c4a21de6d8"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "client": "Albert da Silva",
+  "account": "792854",
+  "snapshot": "2025-05-07",
+  "printed_time": "19:24",
+  "advisor": "Antonio Bicudo",
+  "source_file": "XP - Albert_s portfolio.pdf",
+  "total_brl": "386858.82",
+  "invested_brl": "312186.20",
+  "cash_brl": "74672.62",
+  "class_totals_brl": {
+    "stock": "60311.79",
+    "fund": "211395.66",
+    "fixed_income": "40478.75"
+  },
+  "readers": "verify_account.read_statement and profitability.read_statement agree on positions, totals and date",
+  "checks": [
+    {
+      "check": "A1 net worth = invested + cash",
+      "holding": "",
+      "status": "PASS",
+      "flag": "",
+      "detail": "386,858.82 vs 312,186.20 + 74,672.62"
+    },
+    {
+      "check": "A2 class totals sum to invested",
+      "holding": "",
+      "status": "PASS",
+      "flag": "",
+      "detail": "312,186.20 vs 312,186.20"
+    },
+    {
+      "check": "A3 positions sum to class total",
+      "holding": "stocks",
+      "status": "PASS",
+      "flag": "",
+      "detail": "60,311.79 vs 60,311.79"
+    },
+    {
+      "check": "A4 class allocation uses invested as denominator",
+      "holding": "stocks",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 19.319% vs printed 19.32%"
+    },
+    {
+      "check": "A3 positions sum to class total",
+      "holding": "funds",
+      "status": "PASS",
+      "flag": "",
+      "detail": "211,395.66 vs 211,395.66"
+    },
+    {
+      "check": "A4 class allocation uses invested as denominator",
+      "holding": "funds",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 67.715% vs printed 67.71%"
+    },
+    {
+      "check": "A3 positions sum to class total",
+      "holding": "fixed_income",
+      "status": "PASS",
+      "flag": "",
+      "detail": "40,478.75 vs 40,478.75"
+    },
+    {
+      "check": "A4 class allocation uses invested as denominator",
+      "holding": "fixed_income",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 12.966% vs printed 12.97%"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "LREN3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 8.909% vs printed 8.91%"
+    },
+    {
+      "check": "A6 page pairing confirmed by last/average price",
+      "holding": "LREN3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "last/average-1 = -41.69% vs printed -41.7%"
+    },
+    {
+      "check": "A5 position = quantity x last price",
+      "holding": "LREN3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "gap R$ -3.44 (-0.012% of position); price-rounding bound R$ 8.22",
+      "gap_brl": "-3.440",
+      "print_bound_brl": "8.2150",
+      "gap_pct_of_position": "-0.0124"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "MRFG3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 4.943% vs printed 4.94%"
+    },
+    {
+      "check": "A6 page pairing confirmed by last/average price",
+      "holding": "MRFG3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "last/average-1 = 43.50% vs printed 43.5%"
+    },
+    {
+      "check": "A5 position = quantity x last price",
+      "holding": "MRFG3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "gap R$ +1.85 (+0.012% of position); price-rounding bound R$ 7.53",
+      "gap_brl": "1.850",
+      "print_bound_brl": "7.5250",
+      "gap_pct_of_position": "0.0120"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "ARZZ3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 3.499% vs printed 3.50%"
+    },
+    {
+      "check": "A6 page pairing confirmed by last/average price",
+      "holding": "ARZZ3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "last/average-1 = -31.05% vs printed -31.05%"
+    },
+    {
+      "check": "A5 position = quantity x last price",
+      "holding": "ARZZ3",
+      "status": "WARN",
+      "flag": "quantity_price_gap",
+      "detail": "gap R$ +3.78 (+0.035% of position); price-rounding bound R$ 0.97",
+      "gap_brl": "3.780",
+      "print_bound_brl": "0.9700",
+      "gap_pct_of_position": "0.0346"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "HAPV3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 1.968% vs printed 1.97%"
+    },
+    {
+      "check": "A6 page pairing confirmed by last/average price",
+      "holding": "HAPV3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "last/average-1 = -74.58% vs printed -74.58%"
+    },
+    {
+      "check": "A5 position = quantity x last price",
+      "holding": "HAPV3",
+      "status": "PASS",
+      "flag": "",
+      "detail": "gap R$ +1.55 (+0.025% of position); price-rounding bound R$ 7.74",
+      "gap_brl": "1.550",
+      "print_bound_brl": "7.7400",
+      "gap_pct_of_position": "0.0252"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Riza Lotus Plus Advisory FIC FIRF REF DI CP",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 30.808% vs printed 30.81%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Riza Lotus Plus Advisory FIC FIRF REF DI CP",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = 15.51% vs printed 15.51%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Riza Lotus Plus Advisory FIC FIRF REF DI CP",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Brave I FIC FIM CP",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 23.245% vs printed 23.24%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Brave I FIC FIM CP",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = 19.08% vs printed 19.08%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Brave I FIC FIM CP",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Trend Investback FIC FIRF Simples",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 0.098% vs printed 0.10%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Trend Investback FIC FIRF Simples",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = 16.01% vs printed 16.01%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Trend Investback FIC FIRF Simples",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 05/04/2024, 397 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Truxt Long Bias Advisory FIC FIM",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 4.011% vs printed 4.01%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Truxt Long Bias Advisory FIC FIM",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = -12.13% vs printed -12.13%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Truxt Long Bias Advisory FIC FIM",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "STK Long Biased FIC FIA",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 3.122% vs printed 3.12%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "STK Long Biased FIC FIA",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = -14.51% vs printed -14.51%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "STK Long Biased FIC FIA",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Constellation Institucional Advisory FIC FIA",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 2.715% vs printed 2.71%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Constellation Institucional Advisory FIC FIA",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = -25.66% vs printed -25.66%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Constellation Institucional Advisory FIC FIA",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "Ibiuna Hedge ST Advisory FIC FIM",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 3.716% vs printed 3.72%"
+    },
+    {
+      "check": "A6 page pairing confirmed by position/applied",
+      "holding": "Ibiuna Hedge ST Advisory FIC FIM",
+      "status": "PASS",
+      "flag": "",
+      "detail": "position/applied-1 = 33.74% vs printed 33.74%"
+    },
+    {
+      "check": "A8 fund quote date supports the snapshot",
+      "holding": "Ibiuna Hedge ST Advisory FIC FIM",
+      "status": "WARN",
+      "flag": "stale_quote_date",
+      "detail": "quote dated 04/04/2024, 398 days before the 07/05/2025 snapshot"
+    },
+    {
+      "check": "A4 allocation",
+      "holding": "CDB BANCO C6 CONSIGNADO S.A. - SET/2024",
+      "status": "PASS",
+      "flag": "",
+      "detail": "computed 12.966% vs printed 12.97%"
+    },
+    {
+      "check": "A8 fixed-income maturity after snapshot",
+      "holding": "CDB BANCO C6 CONSIGNADO S.A. - SET/2024",
+      "status": "WARN",
+      "flag": "matured_fixed_income",
+      "detail": "matures 05/09/2024, snapshot 07/05/2025"
+    },
+    {
+      "check": "A8 investment date = application date",
+      "holding": "CDB BANCO C6 CONSIGNADO S.A. - SET/2024",
+      "status": "WARN",
+      "flag": "date_mismatch",
+      "detail": "'Data do investimento' 09/11/2023 vs 'Data aplicação' 06/09/2021"
+    },
+    {
+      "check": "A6 page pairing confirmed by maturity in the asset label",
+      "holding": "CDB BANCO C6 CONSIGNADO S.A. - SET/2024",
+      "status": "PASS",
+      "flag": "",
+      "detail": "label SET/2024 vs maturity 09/2024"
+    }
+  ]
+}

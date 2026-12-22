@@ -1,0 +1,2 @@
+# The checks compare bytes. Git must not change line endings.
+* -text

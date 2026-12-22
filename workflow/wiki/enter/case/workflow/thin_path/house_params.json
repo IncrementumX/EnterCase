@@ -1,0 +1,124 @@
+{
+  "schema": "enter-house-params/4",
+  "as_of": "2025-05-07",
+  "premise": "Working premise of the case: XP's policy, bands and recommended list here are taken as current on the date of any statement the product runs on, as the idle balance is taken as earning nothing (DEC-25). In production they are refreshed every month (E-30).",
+  "purpose": "House data read by recommend.py: XP's policies (targets and bands), best-practice limits, the class of each product, XP's recommended fixed-income list of the month and the evidence per stock. Each block carries its source. Client data (the profile's criteria) lives in each case's case.json, never here.",
+  "classes": {
+    "post_fixed": {"label": "Post-fixed", "label_pt": "pós-fixado", "phrase_pt": "renda fixa pós-fixada", "products": ["fixed_income", "fund"]},
+    "inflation": {"label": "Inflation", "label_pt": "inflação", "phrase_pt": "títulos atrelados à inflação", "products": ["fixed_income", "fund"]},
+    "pre_fixed": {"label": "Pre-fixed", "label_pt": "prefixado", "phrase_pt": "renda fixa prefixada", "products": ["fixed_income", "fund"]},
+    "multimarket": {"label": "Multimarket", "label_pt": "multimercados", "phrase_pt": "fundos multimercados", "products": ["fund"]},
+    "br_equity": {"label": "Brazilian equities", "label_pt": "renda variável Brasil", "phrase_pt": "ações brasileiras", "products": ["stock", "fund"]},
+    "listed_funds": {"label": "Listed funds", "label_pt": "fundos listados", "phrase_pt": "fundos listados", "products": ["listed_fund"]},
+    "alternatives": {"label": "Alternatives", "label_pt": "alternativos", "phrase_pt": "investimentos alternativos", "products": ["fund"]},
+    "global_fixed_income": {"label": "Global fixed income", "label_pt": "renda fixa global", "phrase_pt": "renda fixa global", "products": ["fund"]},
+    "global_equity": {"label": "Global equities", "label_pt": "renda variável global", "phrase_pt": "renda variável global", "products": ["fund"]}
+  },
+  "policies": {
+    "source": "XP, Relatório Mensal de Alocação, abril de 2025 (published 04/04/2025, updated 08/04/2025): targets on p. 18, bands on p. 20. The May edition came out on 08/05/2025, so April's was in force on 07/05/2025.",
+    "source_pt": "XP, Relatório Mensal de Alocação, abril de 2025",
+    "url": "https://web.archive.org/web/20250429141732/https://conteudos.xpi.com.br/wp-content/uploads/2025/04/XP-Alocacao-Relatorio_abr25_update08abr.pdf",
+    "bands_label_pt": "bandas publicadas pela XP para cada classe",
+    "bands_basis": "DEC-31: XP's own bands, p. 20 of the same report (±2.5 to ±7.5 p.p. in the Moderada policy, never below 0%).",
+    "targets_pct": {
+      "Conservadora": {"post_fixed": 70.0, "inflation": 17.5, "pre_fixed": 0.0, "multimarket": 5.0, "br_equity": 0.0, "listed_funds": 2.5, "alternatives": 0.0, "global_fixed_income": 2.5, "global_equity": 2.5},
+      "Moderada": {"post_fixed": 35.0, "inflation": 27.5, "pre_fixed": 5.0, "multimarket": 16.5, "br_equity": 5.0, "listed_funds": 2.0, "alternatives": 3.0, "global_fixed_income": 2.5, "global_equity": 3.5},
+      "Sofisticada": {"post_fixed": 15.0, "inflation": 32.5, "pre_fixed": 2.5, "multimarket": 12.5, "br_equity": 15.0, "listed_funds": 8.0, "alternatives": 7.0, "global_fixed_income": 2.5, "global_equity": 5.0}
+    },
+    "bands_pct": {
+      "Conservadora": {"post_fixed": [62.5, 77.5], "inflation": [12.5, 22.5], "pre_fixed": [0.0, 2.5], "multimarket": [2.5, 7.5], "br_equity": [0.0, 5.0], "listed_funds": [0.0, 5.0], "alternatives": [0.0, 0.0], "global_fixed_income": [0.0, 5.0], "global_equity": [0.0, 7.5]},
+      "Moderada": {"post_fixed": [27.5, 42.5], "inflation": [22.5, 32.5], "pre_fixed": [2.5, 7.5], "multimarket": [14.0, 19.0], "br_equity": [0.0, 10.0], "listed_funds": [0.0, 4.5], "alternatives": [0.0, 10.5], "global_fixed_income": [0.0, 5.0], "global_equity": [0.0, 8.5]},
+      "Sofisticada": {"post_fixed": [7.5, 22.5], "inflation": [27.5, 37.5], "pre_fixed": [0.0, 5.0], "multimarket": [10.0, 15.0], "br_equity": [10.0, 20.0], "listed_funds": [5.5, 10.5], "alternatives": [0.0, 14.5], "global_fixed_income": [0.0, 5.0], "global_equity": [0.0, 10.0]}
+    }
+  },
+  "profile_policy": {
+    "map": {"Conservador": "Conservadora", "Moderado": "Moderada", "Agressivo": "Sofisticada"},
+    "basis": "Assumption: the client uses the policy named after the profile. XP lets a Moderado profile choose the Conservadora or the Moderada policy ('Conheça as políticas de investimentos da XP', 12/08/2024); Conservador, Moderado and Agressivo are the broker's three profiles (FAQ Processo de Suitability, abril de 2025, p. 4)."
+  },
+  "horizon": {
+    "basis": "DEC-41, step 2: the horizon the profile allows until the client states one. Conservador takes only instruments redeemable on the day (D+0); Moderado takes maturities up to 5 years, counted in calendar years (maturity year at most the statement's year plus 5, so NTN-B Aug/2030 fits a letter of 2025); Agressivo has no limit.",
+    "by_profile": {"Conservador": {"liquidity": ["D+0"]}, "Moderado": {"max_years": 5}, "Agressivo": {}}
+  },
+  "cash": {
+    "target_pct": 0.0,
+    "max_pct": 5.0,
+    "basis": "Available money is not one of XP's nine classes. DEC-25 treats the balance as idle money and DEC-26 counts the matured CDB with it, at the net amount credited. The 5% ceiling is the house's answer to what a 'relevant balance' is (E-09, open); in production, future settlements are deducted first."
+  },
+  "limits": {
+    "private_credit_total_pct": 20.0,
+    "private_credit_single_issuer_pct": 5.0,
+    "fgc_per_conglomerate_brl": 250000.0,
+    "source": "XP, Relatório Mensal de Alocação, abril de 2025, p. 21, 'Boas práticas de Alocação'; the same 5% and 20% in XP Research, Carteira Recomendada Renda Fixa, maio de 2025, p. 1. These are research recommendations, not suitability limits: XP's suitability limit is the risk-point ceiling (Moderado below 26 points, FAQ Processo de Suitability, abril de 2025, p. 5).",
+    "basis": "Funds with private credit in the name (CP, crédito privado, FIDC) count as private credit. A paper covered by the FGC (CDB, RDB, LCI, LCA, LCD, LC, LH) is checked against the FGC line, not as private credit: FGC, 'Material para corretoras', December 2025, pp. 4-5 (https://fgc.org.br/documents/d/guest/material-para-corretoras_versao-dezembro2025); p. 1 of XP's fixed-income list says public bonds and private credit (CRI, CRA, debentures) have no FGC cover."
+  },
+  "scenario_links": {
+    "basis": "DEC-38, widened by DEC-51: the parts of the portfolio each theme of XP's macro report reaches, so the letter states the client's exposure next to the projection. A declared premise of the house: it states exposure, never an effect or a trade. 'bears_on' is the house's note on how the theme reaches a part the client holds, and 'without' what its absence means. A part without 'without' is linked only when held. The writer reads the note to word its sentence and the letter does not print it. A key starts with its theme in scenario_check.mjs (TOPICS). The parts are in the order a letter should prefer them, with the available balance last because the overview already speaks of it. Multimarket funds have no link: their composition is unknown.",
+    "parts": {
+      "growth": {"classes": ["br_equity"],
+        "bears_on": "Slower growth can weigh on company earnings and, through them, on share prices. The larger the weight of shares, the more a fall takes from net worth."},
+      "interest_rates_post_fixed": {"classes": ["post_fixed"],
+        "bears_on": "Its return follows the Selic: it earns more while the rate is high and less as the rate falls."},
+      "growth_private_credit": {"part": "private_credit", "phrase_pt": "crédito privado",
+        "bears_on": "Slower growth can make it harder for companies to pay their debts, which weighs on credit. No issuer's ability to pay was measured."},
+      "inflation": {"classes": ["inflation"],
+        "bears_on": "These bonds pay a rate above the IPCA when held to maturity, so they keep purchasing power if inflation rises. Before maturity their market price can fall.",
+        "without": "Inflation acts on the money that stands idle or earns less than it does, not through the absence of these bonds."},
+      "exchange_rate": {"classes": ["global_fixed_income", "global_equity"], "phrase_pt": "investimentos globais",
+        "bears_on": "Global investments can be exposed to exchange rates.",
+        "without": "Exposure to other currencies inside the holdings was not measured."},
+      "interest_rates": {"part": "available_balance", "phrase_pt": "saldo disponível",
+        "bears_on": "It earns nothing, so any inflation wears away what it can buy, and the higher the Selic, the more it gives up. Post-fixed investments follow the rate up and down."}
+    }
+  },
+  "classification": {
+    "basis": "By the product's wrapper (stock, fund, fixed_income, as the returns engine names the statement's groups), name and printed rate; XP's own class per fund is not public. A fund's class in the allocation is its economic exposure. The CVM register by CNPJ (dados.cvm.gov.br, FI/CAD: registro_classe.csv, cad_fi_hist.zip) gives its legal and ANBIMA class, which describe the wrapper and can differ from the exposure: a long-biased fund is Multimercado there and stocks in the allocation. XP's allocation report does not say where long-biased funds go. An override is one fund, known by its CNPJ (digits only, as the returns case prices it), with its own source, and goes before the name rules.",
+    "overrides": [
+      {"wrapper": "fund", "cnpj": "35726300000137", "class": "alternatives",
+       "source": "DEC-40: XP, Relatório Mensal de Alocação, abril de 2025, p. 18, puts structured-credit funds in Alternatives; Brave 90 FIC FIDC (CNPJ 35.726.300/0001-37), lâmina de abril de 2025: at least 67% in FIDC quotas, benchmark CDI. Its return is still compared with the CDI.",
+       "mandate_pt": "mínimo de 67% em cotas de FIDC", "redemption_pt": "D+90 para cotização e D+91 para pagamento"},
+      {"wrapper": "fund", "cnpj": "30830162000118", "class": "br_equity",
+       "source": "DEC-40: a long-biased fund is net long Brazilian stocks, so the client sees it in Brazilian equities. XP's statement groups it with the two equity funds (STK Long Biased FIC FIA, Constellation FIC FIA), apart from Ibiuna, and the returns engine reads it as equity. Its legal class is the wrapper: Multimercado for the CVM since 27/05/2019 (cad_fi_hist_classe.csv) and Multimercados Livre for ANBIMA, performance indicator DI (registro_classe.csv, file of 18/12/2026); CNPJ 30.830.162/0001-18."}
+    ],
+    "rules": [
+      {"wrapper": "stock", "class": "br_equity"},
+      {"wrapper": "fund", "name": "\\bFIA\\b", "class": "br_equity"},
+      {"wrapper": "fund", "name": "\\bFIM\\b", "class": "multimarket"},
+      {"wrapper": "fund", "name": "\\bFIRF\\b", "class": "post_fixed"},
+      {"wrapper": "fixed_income", "rate": "IPC-?A", "class": "inflation"},
+      {"wrapper": "fixed_income", "rate": "(?i)CDI|Selic", "class": "post_fixed"},
+      {"wrapper": "fixed_income", "rate": "^\\d+(?:,\\d+)? ?%", "class": "pre_fixed"}
+    ],
+    "private_credit_name": "(?i)\\b(?:CP|FIDC|CrPr|cr[eé]d(?:ito)?\\.? ?priv(?:ado)?)\\b",
+    "fgc_name": "^(?:CDB|RDB|LCI|LCA|LCD|LC|LH)\\b"
+  },
+  "instruments": {
+    "source": "XP Research, Carteira Recomendada – Renda Fixa, Maio 2025 (Camilla Dolle and Mayara Rodrigues, 02/05/2025): maturity, duration, rate, gross-up rate (the tax-free equivalent), rating and investor type from the table on p. 1; liquidity from each asset's page (pp. 8-17). Ratings are the issuer's, the lowest among Moody's Local, S&P Global and Fitch (note 3); '-' on p. 1 is a public bond or, for Facta, 'Sem ratings' (p. 11). The page for p. 17 names DEB Vale where the table names DEB Sabesp, same maturity: the table is used.",
+    "source_pt": "XP Research, Carteira Recomendada – Renda Fixa, maio de 2025",
+    "url": "https://web.archive.org/web/2025/https://conteudos.xpi.com.br/wp-content/uploads/2025/05/Carteira-Renda-Fixa-Mai25-XP-Research-RF.pdf",
+    "page_url": "https://conteudos.xpi.com.br/carteiras-recomendadas/",
+    "published": "2025-05-02",
+    "wrapper": "fixed_income",
+    "rating_basis": "Ratings are compared on the national scale, the one XP's list prints; the profile's minimum is read on the same scale.",
+    "cdi_on_list_date": {"date": "2025-05-02", "pct_per_day": 0.052531,
+                         "source": "BCB SGS 12 (CDI); the Selic of the day (SGS 11) is the same 0.052531%. It turns 'Selic + x' into a share of the CDI, so the Selic-linked and the CDI-linked rates rank on one basis (DEC-41, step 3); XP's gross-up already makes the tax-exempt ones comparable"},
+    "list": [
+      {"name": "Tesouro Selic 2028", "rate_pt": "Selic + 0,07% a.a.", "class": "post_fixed", "maturity": "2028-03-01", "duration_years": 0.0, "indexer": "selic", "gross_up": 0.07, "rating": "government", "investor": "PG", "liquidity": "D+0", "pages": [1, 8]},
+      {"name": "CDB Agibank 2028", "rate_pt": "107% do CDI", "class": "post_fixed", "maturity": "2028-04-14", "duration_years": 3.0, "indexer": "cdi", "gross_up": 107.0, "rating": "A+ (bra) (Fitch)", "investor": "PG", "liquidity": "at_maturity", "pages": [1, 9]},
+      {"name": "LCA Sicoob 2028", "rate_pt": "91% do CDI, isenta de IR (105,80% do CDI equivalente)", "class": "post_fixed", "maturity": "2028-04-13", "duration_years": 3.0, "indexer": "cdi", "gross_up": 105.8, "rating": "AAA (bra) (Fitch)", "investor": "PG", "liquidity": "at_maturity", "pages": [1, 10]},
+      {"name": "CDB Facta Financeira 2027", "rate_pt": "15,30% a.a.", "class": "pre_fixed", "maturity": "2027-04-25", "duration_years": 2.0, "indexer": "pre", "gross_up": 15.3, "rating": "unrated", "investor": "PG", "liquidity": "at_maturity", "pages": [1, 11]},
+      {"name": "NTN-B 2029", "rate_pt": "IPCA + 7,09% a.a.", "class": "inflation", "maturity": "2029-05-15", "duration_years": 3.53, "indexer": "ipca", "gross_up": 7.09, "rating": "government", "investor": "PG", "liquidity": "D+0", "early_price_risk": true, "pages": [1, 12]},
+      {"name": "NTN-B 2030", "rate_pt": "IPCA + 7,38% a.a.", "class": "inflation", "maturity": "2030-08-15", "duration_years": 4.61, "indexer": "ipca", "gross_up": 7.38, "rating": "government", "investor": "PG", "liquidity": "D+0", "early_price_risk": true, "pages": [1, 13]},
+      {"name": "CRA BRF 2035", "rate_pt": "IPCA + 7,60% a.a., isento de IR (IPCA + 8,919% equivalente)", "class": "inflation", "maturity": "2035-04-16", "duration_years": 7.1, "indexer": "ipca", "gross_up": 8.919, "rating": "brAAA (S&P Global)", "investor": "IP", "liquidity": "market", "pages": [1, 14]},
+      {"name": "DEB Eletrobras 2034", "rate_pt": "IPCA + 6,85% a.a., isenta de IR (IPCA + 8,176% equivalente)", "class": "inflation", "maturity": "2034-09-15", "duration_years": 7.03, "indexer": "ipca", "gross_up": 8.176, "rating": "AA(bra) (Fitch)", "investor": "PG", "liquidity": "market", "pages": [1, 15]},
+      {"name": "CRA CMAA 2034", "rate_pt": "IPCA + 8,50% a.a., isento de IR (IPCA + 9,915% equivalente)", "class": "inflation", "maturity": "2034-10-16", "duration_years": 5.65, "indexer": "ipca", "gross_up": 9.915, "rating": "brAA (S&P Global)", "investor": "IQ", "liquidity": "market", "pages": [1, 16]},
+      {"name": "DEB Sabesp 2035", "rate_pt": "IPCA + 6,80% a.a., isenta de IR (IPCA + 8,091% equivalente)", "class": "inflation", "maturity": "2035-01-15", "duration_years": 7.16, "indexer": "ipca", "gross_up": 8.091, "rating": "AAA.br (Moody's)", "investor": "IP", "liquidity": "market", "pages": [1, 17]}
+    ]
+  },
+  "stocks": {
+    "source": "Dividends 2020-2024 from Status Invest, Investidor10 and Dados de Mercado, checked against each other (company IR not read), and XP research published up to 07/05/2025: workstreams/recomendacao/enter-case-recomendacoes.md, 'Research conferido'.",
+    "LREN3": {"profile_fit": "adherent", "fit_basis": "paid dividends every year from 2020 to 2024", "research": "buy", "research_basis": "XP upgraded to buy, target R$ 17, on 28/04/2025 (Seu Dinheiro; the report itself not opened)"},
+    "MRFG3": {"profile_fit": "undetermined", "fit_basis": "irregular dividends, none in 2020 and 2023", "research": "none", "research_basis": "no XP report on MRFG3 in 2025; the last is from 12/09/2022"},
+    "ARZZ3": {"rename_pt": {"from": "Arezzo", "to": "Azzas 2154", "ticker": "AZZA3"}, "blocked": "ticker replaced by AZZA3 on 01/08/2024; fix the registration before any trade", "profile_fit": "adherent", "fit_basis": "paid dividends every year from 2020 to 2024", "research": "buy", "research_basis": "AZZA3 buy, target R$ 65, on 23/10/2024 (Brazil Journal); validity in May 2025 not verified"},
+    "HAPV3": {"profile_fit": "not_adherent", "fit_basis": "no dividends in 2022, 2023 and 2024", "fit_basis_pt": "não pagou dividendos em 2022, 2023 e 2024", "research": "none", "research_label_pt": "Restrito", "research_basis": "XP's page shows HAPV3 as 'Restrito': no opinion can be attributed to XP"}
+  }
+}

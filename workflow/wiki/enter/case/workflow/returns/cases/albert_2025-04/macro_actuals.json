@@ -1,0 +1,20 @@
+{
+  "schema": "enter-macro-actuals/1",
+  "base_report_sha256": "7382ade7618b5009451f3831f6c8f448f9a9d89e7dcb213743af6a258d8146b8",
+  "source": {
+    "title": "Brasil Macro Mensal",
+    "published": "2025-04-03",
+    "page": 1,
+    "url": "https://conteudos.xpi.com.br/wp-content/uploads/2025/04/XP-Macro-Mensal-Abr25.pdf"
+  },
+  "year": "2024",
+  "rows": {
+    "growth": "3,4",
+    "unemployment": "6,5",
+    "inflation": "4,8",
+    "interest_rates": "12,25",
+    "exchange_rate": "6,17",
+    "primary_result": "-0,4",
+    "gross_debt": "76,5"
+  }
+}
