@@ -1,6 +1,4 @@
-# The original inputs, the runs and the local environment stay out of the repository.
-workflow/wiki/enter/case/enunciado/Input/*
-!workflow/wiki/enter/case/enunciado/Input/PLACE_INPUTS_HERE.md
+# Keep local runs and the development environment out of Git.
 workflow/tmp/
 workflow/.venv/
 node_modules/

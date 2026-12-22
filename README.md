@@ -4,6 +4,8 @@ This workflow turns a client's brokerage statement, risk profile and a macro rep
 
 The finished letter is in [letter/Enter_VF_Letter_April_2025.pdf](letter/Enter_VF_Letter_April_2025.pdf). It has not been approved yet. The advisor approves and sends. The code never does.
 
+[Case brief and input files](workflow/wiki/enter/case/enunciado/) · [Revised Rivet graph](workflow/wiki/enter/case/workflow/v_enter/enter_challenge.rivet-project)
+
 ## How it works
 
 1. **Python computes.** It reads the statement, measures the month's returns, applies the recommendation rules and extracts the macro projections from the report.
@@ -22,9 +24,9 @@ The finished letter is in [letter/Enter_VF_Letter_April_2025.pdf](letter/Enter_V
 | Rivet graph | `v_enter/enter_challenge.rivet-project`, graph `main_challenge_incrementumtest` |
 | Page | `thin_path/finish.mjs`, `letter/src/` |
 
-## 1. Add the original inputs
+## 1. Use the included inputs
 
-The inputs of the exercise are not in this repository. Copy three files, unchanged, into `workflow/wiki/enter/case/enunciado/Input/`. The names and checksums are in [PLACE_INPUTS_HERE.md](workflow/wiki/enter/case/enunciado/Input/PLACE_INPUTS_HERE.md).
+Download the entire repository and extract it before running the workflow. The [case folder](workflow/wiki/enter/case/enunciado/) contains the brief, the starter graph and all seven input files. The revised workflow reads the portfolio PDF, risk profile TXT and macro report TXT in place. Keep them unchanged. The case uses a fictional client and portfolio.
 
 ## 2. Prepare the machine
 
