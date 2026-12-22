@@ -11,7 +11,8 @@
 //
 // --outputs reads the CLI's JSON; --scenario, --letter and --checked read the Graph Output texts saved from the
 // Rivet app (the verified table, the writer's letter with markers, the Code node's verdict, the reviewer's reply). The
-// reviewer's flags become warnings for the advisor and never stop the letter (DEC-43). --graph-verdict is
+// reviewer's flags become warnings for the advisor and never stop the letter (DEC-43). A review that is given and
+// cannot be read does stop it. --graph-verdict is
 // for a run in the app, whose cards show the verdict of the Code node and only the start of its letter: the verdict
 // alone is compared. --demo marks every page as an offline demonstration: the prose came from the stand-in's fixed
 // replies.
@@ -185,6 +186,12 @@ try {
   }
   if (run.verdict !== 'READY') throw new Stop(run.reason);
   const { filled, table } = run;
+  // Objections and sentences left without a verdict go to the advisor as warnings, below. A review that was given and
+  // cannot be read is a technical failure: v7.mjs refuses it, so no letter or READY may be left behind here. A graph
+  // run (--outputs) returns the review of every READY letter as text: one that is missing there, or is not text, is
+  // the same failure. Only the app's texts may come without a review (no --review).
+  const review = typeof reviewText === 'string' ? readReview(reviewText, proseForReview(filled, facts.writer)) : { error: 'the reviewer did not run', flags: [], unread: [] };
+  if ((opt.outputs || typeof reviewText === 'string') && review.error) stop('letter: reviewer', `${review.error}: the prose was not reviewed against the facts`);
 
   fs.writeFileSync(path.join(outDir, 'letter.json'), JSON.stringify(filled, null, 2));
   // Every figure the letter states, by where it enters: each marker the writer used, with its source, and each value
@@ -243,7 +250,6 @@ try {
   // What the advisor must see before sending: the engine's signals on the statement, the classes the rule and the
   // engine read differently, and what the rule left out of the letter.
   // The sentences the reviewer objects to, with the fact it compared each one with.
-  const review = typeof reviewText === 'string' ? readReview(reviewText, proseForReview(filled, facts.writer)) : { error: 'the reviewer did not run', flags: [], unread: [] };
   if (review.error) record('letter: reviewer', 'WARNING', `${review.error}: the prose was not reviewed against the facts`);
   else if (review.unread.length) record('letter: reviewer', 'WARNING', 'no verdict on: ' + review.unread.map(s => JSON.stringify(s)).join(', '));
   else if (!review.flags.length) record('letter: reviewer', 'OK', 'the reviewer found no sentence the facts do not support');

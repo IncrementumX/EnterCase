@@ -94,6 +94,20 @@ function verifyPdf(folder, demo) {
   console.log('Conferência: ' + path.join(folder, 'checks.json'));
 }
 
+// The letter is verified by now. The sheet is loaded and printed here so that no failure of its own can take the letter,
+// or the exit code, with it.
+async function advisorSheet(letter, facts, run) {
+  try {
+    const { writeAdvisorSheet } = await import('./advisor_sheet.mjs');
+    const { chromium } = createRequire(import.meta.url)(path.join(modules, 'playwright'));
+    const file = await writeAdvisorSheet({ facts, run, chromium, checks: json(path.join(letter, 'checks.json')),
+      out: path.join(path.dirname(letter), 'advisor_sheet') });
+    console.log('Ficha do assessor (uso interno): ' + file);
+  } catch (error) {
+    console.error('ATENÇÃO: a carta acima é válida, mas a ficha do assessor NÃO foi gerada. Motivo: ' + error.message);
+  }
+}
+
 async function runDesktop(out, region) {
   const id = path.basename(out);
   const facts = path.join(out, 'facts.json');
@@ -167,6 +181,7 @@ async function main(args) {
     node('finish.mjs', '--facts', copy, '--report', report, ...result.args, '--out', folder);
   }
   verifyPdf(folder, result.demo);
+  await advisorSheet(folder, facts, path.basename(dir));
 }
 
 try {
