@@ -436,7 +436,7 @@ body.site { background: var(--fill); }
   .runs > div { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr) minmax(0, 5fr); gap: 4px 12px; } .runs > div > span:first-child { grid-column: 1 / -1; }
   .runs .cells { grid-template-columns: minmax(0, 1fr); gap: 2px; } .runs .cells i { height: 20px; } .runs b { font-size: 12px; line-height: 16px; text-align: left; }
 }
-@media (max-width: 860px) { .tabs { gap: 16px; } .tabs a span { display: none; } }   /* five tabs in sight: the numbers give way */
+@media (max-width: 1120px) { .tabs { gap: 16px; } .tabs a span { display: none; } }   /* five tabs in sight down to 1024 px: the numbers give way. Below that the bar scrolls sideways */
 @media screen and (min-width: 641px) { [id="architecture/steps"] .tbl thead { position: sticky; top: 64px; z-index: 1; } }   /* 18 rows keep their column names */
 .paper section > h2 + :is(.figures, .more, .exh) { margin-top: 16px; }   /* a title straight above a ruled block */
 .issues .num i { position: absolute; font-style: normal; }   /* a mark hangs outside, so the digits stay aligned */
@@ -677,3 +677,6 @@ body.site { background: var(--fill); }
 
 /* Test History: on a phone the code of each V7 run keeps the name of its column */
 @media (max-width: 640px) { [id="appendices/history-versions"] .more .tbl.stack td:first-child::before { content: attr(data-th); display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); } }
+
+/* Index: a name that needs two lines on a phone breaks into even ones */
+.toc b { text-wrap: balance; }
