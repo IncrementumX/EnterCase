@@ -155,16 +155,17 @@
     var r = n.getBoundingClientRect(), whole = n.closest('.wf-letter') ? n.closest('.wf-letter').getBoundingClientRect() : r, field = n.classList.contains('wf-fd');
     return { l: ((field ? r : whole).left - base.left) / z, r: ((field ? r : whole).right - base.left) / z, t: (whole.top - base.top) / z, b: (whole.bottom - base.top) / z };
   };
+  var squeeze = function (stk) { return +getComputedStyle(stk).getPropertyValue('--squeeze') || 1; };   // on the phone the columns are closer, and the sideways distances with them
   var end = function (stk, s) {
     var m = s.match(/^(\w+)\.([lrtb])(?:@(-?[\d.]+|[ABS]))?$/), q = box(stk, m[1]), side = m[2], o = m[3] || '.5', w = q.r - q.l, h = q.b - q.t;
     var along = function (n) { var v = +o; return v < 0 ? n + v : v > 1 ? Math.min(v, n - 8) : n * v; };
-    if (/[ABS]/.test(o)) { var c = box(stk, o === 'A' ? 'returns' : 'rule'); return { side: side, x: o === 'S' ? c.l - 11 : (c.l + c.r) / 2, y: q.t }; }
+    if (/[ABS]/.test(o)) { var c = box(stk, o === 'A' ? 'returns' : 'rule'); return { side: side, x: o === 'S' ? c.l - 11 * squeeze(stk) : (c.l + c.r) / 2, y: q.t }; }
     return { side: side, x: side === 'l' ? q.l : side === 'r' ? q.r : q.l + along(w), y: side === 't' ? q.t : side === 'b' ? q.b : q.t + along(h) };
   };
   var route = function (stk, n) {
     var a = end(stk, n.getAttribute('data-from')), b = end(stk, n.getAttribute('data-to')), by = n.getAttribute('data-by'), p = [[a.x, a.y]], flat = function (e) { return e.side === 'l' || e.side === 'r'; };
     if (by) {
-      by.split(' ').forEach(function (s) { var m = s.match(/^([xy]):(\w+)\.([lrtb])([+-][\d.]+)?$/), v = box(stk, m[2])[m[3]] + (m[4] ? +m[4] : 0), last = p[p.length - 1]; p.push(m[1] === 'x' ? [v, last[1]] : [last[0], v]); });
+      by.split(' ').forEach(function (s) { var m = s.match(/^([xy]):(\w+)\.([lrtb])([+-][\d.]+)?$/), v = box(stk, m[2])[m[3]] + (m[4] ? +m[4] * (m[1] === 'x' ? squeeze(stk) : 1) : 0), last = p[p.length - 1]; p.push(m[1] === 'x' ? [v, last[1]] : [last[0], v]); });
       p.push(flat(b) ? [p[p.length - 1][0], b.y] : [b.x, p[p.length - 1][1]]);
     } else if (flat(a)) { if (Math.abs(a.y - b.y) > 1.5) { var x = (a.x + b.x) / 2; p.push([x, a.y], [x, b.y]); } else b.y = a.y; }
     else if (Math.abs(a.x - b.x) > 1.5) { var y = (a.y + b.y) / 2; p.push([a.x, y], [b.x, y]); } else b.x = a.x;
@@ -188,7 +189,7 @@
     if (!shown(stk) || getComputedStyle(stk).getPropertyValue('--lines').trim() !== '1') return;
     var at = function (id) { return box(stk, id); }, first = at('b1'), old = !stk.querySelector('[data-id="writer"]'), frame, dots = all('.wf-o', stk);
     if (old) { var x = at('t1').l - 8, y = first.t - 16, R = at('r3').r + 8, B = at('b4').b + 14; frame = [[x, y], [R, y], [R, B], [x, B]]; }
-    else { var X = at('verify').l - 11, X1 = at('writer').l - 8, R1 = at('reviewer').r + 8, T = at('b3').t - 12, M = at('b3').b + 12, B1 = at('b4').b + 14; frame = [[X1, M], [X, M], [X, T], [R1, T], [R1, B1], [X1, B1]]; }
+    else { var k = squeeze(stk), X = at('verify').l - 11 * k, X1 = at('writer').l - 8 * k, R1 = at('reviewer').r + 8 * k, T = at('b3').t - 12, M = at('b3').b + 12, B1 = at('b4').b + 14; frame = [[X1, M], [X, M], [X, T], [R1, T], [R1, B1], [X1, B1]]; }
     set(stk.querySelector('.wf-fr'), { d: trace(frame, old ? 12 : 10, true) }); tag(stk.querySelector('.wf-frl'), frame[0][0] + 16, frame[0][1], true);
     var ways = all('.wf-e', stk).map(function (n, i) { var p = route(stk, n); set(n, { d: trace(p, 10) }); set(dots[i], { cx: p[0][0], cy: p[0][1] }); return p; });
     all('.wf-lb', stk).forEach(function (g) { var w = g.getAttribute('data-at').split(' ').map(Number), a = ways[w[0]][w[1]], b = ways[w[0]][w[1] + 1]; tag(g, a[0] + (b[0] - a[0]) * w[2], a[1] + (b[1] - a[1]) * w[2]); });
@@ -204,22 +205,25 @@
   };
 
   all('.wf').forEach(function (root) {
-    var details = {}, open = {}, was = '', say = root.querySelector('.wf-say'), top = document.querySelector('.site .bar');
-    all('.wf-flow', root).forEach(function (n) { var k = n.getAttribute('data-workflow'); details[k] = n.querySelector('.wf-insp'); open[k] = n.getAttribute('data-open'); });
+    var details = {}, open = {}, fold = {}, was = '', say = root.querySelector('.wf-say'), top = document.querySelector('.site .bar');
+    all('.wf-flow', root).forEach(function (n) { var k = n.getAttribute('data-workflow'); details[k] = n.querySelector('.wf-insp'); open[k] = n.getAttribute('data-open'); fold[k] = k === 'proposed'; });   // on the phone the five proposed layers start closed, all in sight; the original starts on the layer where its summaries enter the wrong fields
     var pressed = function (name) { return root.querySelector('[data-switch="' + name + '"] [aria-pressed="true"]').value; };
     var flow = function () { return root.querySelector('.wf-flow.' + pressed('workflow')); }, view = function () { return flow().querySelector('[data-view="' + pressed('view') + '"]'); };
     var layer = function () { return root.getAttribute('data-layer'); }, step = function () { return root.getAttribute('data-step') || ''; };
     var put = function (l, s) { root.setAttribute('data-layer', l); if (s) root.setAttribute('data-step', s); else root.removeAttribute('data-step'); };
     var narrow = function () { return getComputedStyle(flow().querySelector('.wf-fig')).getPropertyValue('--narrow').trim() === '1'; };
+    var phone = function () { return getComputedStyle(flow().querySelector('.wf-fig')).getPropertyValue('--phone').trim() === '1'; };
+    var folded = function () { return phone() && fold[pressed('workflow')] && !step(); };
     var card = function (id) { return all('.wf-card[data-n="' + id + '"]', view()).filter(shown)[0]; };
     var layerOf = function (id) { return flow().querySelector('[data-view="layers"] .wf-card[data-n="' + id + '"]').closest('[data-l]').getAttribute('data-l'); };
     var order = function () { return all('[data-view="layers"] .wf-card', flow()).map(function (n) { return n.getAttribute('data-n'); }); };
 
     var paint = function () {                                // writes on the page what is open
-      var f = flow(), v = view(), l = layer(), s = step(), whole = pressed('view') === 'layers', small = narrow(), box = details[pressed('workflow')], under = f.querySelector('.wf-under');
+      var f = flow(), v = view(), l = layer(), s = step(), whole = pressed('view') === 'layers', small = narrow(), shut = folded(), box = details[pressed('workflow')], under = f.querySelector('.wf-under');
       if (top && top.offsetHeight) root.style.setProperty('--wf-top', top.offsetHeight + 'px');
       all('.wf-panel, .wf-rest', f).forEach(function (n) { n.hidden = n.getAttribute('data-l') !== l || (!!s && !small && n.classList.contains('wf-rest')); });
-      all('.wf-block', f).forEach(function (n) { var on = n.getAttribute('data-l') === l; n.classList.toggle('on', on); n.setAttribute('aria-expanded', String(on)); });
+      all('.wf-block', f).forEach(function (n) { var on = n.getAttribute('data-l') === l && !shut; n.classList.toggle('on', on); n.setAttribute('aria-expanded', String(on)); });
+      root.toggleAttribute('data-fold', fold[pressed('workflow')] && !s);   // at any width, and the style reads it only on the phone: written later, with the tab on screen, it would move the page under a link to a section below
       all('.wf-card', f).forEach(function (n) { n.setAttribute('aria-expanded', String(n.getAttribute('data-n') === s)); });
       all('.wf-det', box).forEach(function (n) { n.hidden = n.getAttribute('data-det') !== s; });
       Object.keys(details).forEach(function (k) { details[k].hidden = details[k] !== box || !s; });
@@ -235,13 +239,21 @@
     };
     var show = function (l, s) {                              // opens a layer or a step and says it to a screen reader
       put(l, s); paint(); var f = flow();
-      say.textContent = f.querySelector('h4').textContent + ', ' + (s ? details[was].querySelector('[data-det="' + s + '"] h5').textContent : pressed('view') === 'layers' ? 'Tech Layers' : f.querySelector('.wf-block.on b').textContent);
+      say.textContent = f.querySelector('h4').textContent + ', ' + (s ? details[was].querySelector('[data-det="' + s + '"] h5').textContent : pressed('view') === 'layers' ? 'Tech Layers' : folded() ? 'Overview' : f.querySelector('.wf-block.on b').textContent);
     };
     var fade = function (n, from) { if (n && n.animate && !calm.matches) n.animate([{ opacity: from }, { opacity: 1 }], { duration: from ? 150 : 220, easing: 'ease' }); };
     var bar = function () { return top ? top.offsetHeight : 0; };
     var rise = function (n, under) { var y = n.getBoundingClientRect().top - bar() - under; if (y < -1) scrollTo(0, scrollY + y); };   // what has just opened starts at its top, under the bars that stay on screen
-    var openLayer = function (l) { if (l === layer() && !step()) return; show(l); var n = view().querySelector('.wf-open'), line = view().querySelector('.wf-line'); rise(n, getComputedStyle(line).position === 'sticky' ? line.offsetHeight : 0); fade(n, 0); };
-    var openStep = function (id) { var moved = layerOf(id) !== layer(); show(layerOf(id), id); if (moved && pressed('view') === 'overview') fade(view().querySelector('.wf-open'), 0); else fade(details[pressed('workflow')], .3); };
+    var openHere = function (l) {                            // on the phone: the row that was touched stays under the finger, and a second touch closes it
+      var n = flow().querySelector('.wf-block[data-l="' + l + '"]'), y = n.getBoundingClientRect().top;
+      fold[pressed('workflow')] = l === layer() && !folded(); show(l); scrollBy(0, n.getBoundingClientRect().top - y); if (!folded()) fade(view().querySelector('.wf-open'), 0);
+    };
+    var openLayer = function (l) { if (phone()) { openHere(l); return; } if (l === layer() && !step()) return; show(l); var n = view().querySelector('.wf-open'), line = view().querySelector('.wf-line'); rise(n, getComputedStyle(line).position === 'sticky' ? line.offsetHeight : 0); fade(n, 0); };
+    var lift = function (id) {                                // on the phone the sheet covers the foot of the window: its step moves up, to stay in sight
+      var n = card(id); if (!n) return; var r = n.getBoundingClientRect(), a = bar(), z = details[pressed('workflow')].getBoundingClientRect().top;
+      if (r.top < a || r.bottom > z - 8) scrollBy({ top: r.top - a - Math.max(12, Math.min(44, (z - a - r.height) / 2)), behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    var openStep = function (id) { var moved = layerOf(id) !== layer(); show(layerOf(id), id); if (moved && pressed('view') === 'overview') fade(view().querySelector('.wf-open'), 0); else fade(details[pressed('workflow')], .3); if (phone()) lift(id); };
     var closeStep = function () { var id = step(); show(layer()); if (card(id)) card(id).focus({ preventScroll: true }); };
     var go = function (id) {                                  // follows a link: opens the step, puts the focus on it and keeps it under the two bars
       openStep(id); var n = card(id); if (!n) return; n.focus({ preventScroll: true }); if (narrow()) return;
