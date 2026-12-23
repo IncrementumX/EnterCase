@@ -1,8 +1,7 @@
-# Keep local runs and the development environment out of Git.
-workflow/tmp/
-workflow/.venv/
+# Installed tools and local runs. A run holds client data: keep it out of Git.
+.venv/
 node_modules/
-workflow/wiki/enter/case/workflow/package.json
-workflow/wiki/enter/case/workflow/package-lock.json
+/workflow/runs/
 __pycache__/
 .env
+.env.*
