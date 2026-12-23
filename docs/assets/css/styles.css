@@ -674,3 +674,6 @@ body.site { background: var(--fill); }
 
 /* Product: the advisor sheet says under its title who it is for, in the colours of the stamp printed on it */
 [id="product/sheet"] .use { display: inline-block; padding: 2px 10px; background: var(--orange); color: var(--ink); font-size: 12px; line-height: 20px; font-weight: 600; }
+
+/* Test History: on a phone the code of each V7 run keeps the name of its column */
+@media (max-width: 640px) { [id="appendices/history-versions"] .more .tbl.stack td:first-child::before { content: attr(data-th); display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); } }
