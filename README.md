@@ -9,6 +9,7 @@ This is a case study for Enter, in its delivery version, v_Incrementum. The clie
 | To | Do this |
 |---|---|
 | Read the letter | Open [letter/Enter_VF_Letter_April_2025.pdf](letter/Enter_VF_Letter_April_2025.pdf). Nothing to install |
+| Browse the site | Open [the online version](https://incrementumx.github.io/EnterCase/site/), or download this repository and open `site/index.html` |
 | Review the assignment | Open [inputs](inputs/README.md): the assignment, the graph that came with it and the seven original files |
 | Inspect the Rivet graph | Open [workflow/rivet/enter_challenge.rivet-project](workflow/rivet/enter_challenge.rivet-project) in Rivet Desktop and choose the graph `main_challenge_incrementumtest`. It is a template to read. Do not press Run in it |
 | Run the workflow | Follow the [technical guide](workflow/README.md) on Windows. Start with the [demonstration](workflow/README.md#demonstration): no key and no cost |
