@@ -1,0 +1,96 @@
+/* Keep all six tabs in reach. The existing tab rail scrolls on smaller screens. */
+@media (min-width: 860px) and (max-width: 1312px) {
+  .site .bar { gap: 20px; padding-inline: 20px; }
+  .site .bar .tabs { gap: 16px; }
+}
+@media (min-width: 861px) and (max-width: 1250px) {
+  .site .bar .tabs span { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1070px) {
+  .site .bar .tabs { gap: 12px; }
+  .site .bar .tabs a, .site .bar .brand { font-size: 13px; }
+}
+#library .frame { grid-template-columns: minmax(0,1fr); padding-top: 24px; padding-bottom: 32px; }
+#library .paper { padding: 0; background: none; border: 0; }
+.lib-title, .lib-links, .lib-tools, .lib-actions, .lib-info, .lib-search, .lib-path {
+  display: flex; align-items: center;
+}
+.lib-title { gap: 12px; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; }
+.lib-links { gap: 20px; font-size: 14px; font-weight: 600; }
+.lib-links a, .lib-tools a, .lib-tools button, .lib-info a, .lib-info button {
+  display: inline-flex; align-items: center; gap: 5px; text-decoration: none; white-space: nowrap;
+}
+#library .lib-actions button, #library .lib-info button, #library .lib-browse { cursor: pointer; border: 0; background: none; }
+.lib-grid {
+  display: grid; grid-template-columns: clamp(260px,24vw,318px) minmax(0,1fr);
+  height: max(495px, calc(100dvh - 176px)); border: 1px solid var(--line);
+  border-radius: var(--r-stage); background: white; overflow: hidden;
+}
+.lib-files, .lib-panel { display: flex; min-height: 0; min-width: 0; flex-direction: column; }
+.lib-files { border-right: 1px solid var(--line); }
+.lib-search { flex: none; padding: 0 17px; height: 54px; color: var(--muted); gap: 10px; border-bottom: 1px solid var(--line); }
+.lib-search:focus-within { box-shadow: inset 0 -2px var(--orange); }
+.lib-search input { min-width: 0; width: 100%; font: 14px var(--font); color: var(--ink); padding: 8px 0; border: 0; outline: none; }
+.lib-tree, .lib-reader { min-height: 0; min-width: 0; overflow: auto; flex: 1; scrollbar-width: thin; }
+.lib-tree { padding: 12px 8px 20px; font: 14px/20px var(--font); }
+.lib-tree details { min-width: 0; }
+.lib-tree summary, .lib-tree a { display: flex; align-items: center; min-height: 32px; gap: 8px; padding: 6px 9px; text-decoration: none; border-radius: 5px; cursor: pointer; }
+.lib-tree summary { font-weight: 600; list-style: none; }
+.lib-tree summary::-webkit-details-marker { display: none; }
+.lib-tree summary::before { content: ''; display: block; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin: 0 3px; }
+.lib-tree details[open] > summary::before { transform: rotate(45deg) translateY(-2px); }
+.lib-tree details > div { border-left: 1px solid var(--line); padding-left: 5px; margin-left: 15px; }
+.lib-tree a { color: var(--graphite); }
+.lib-tree a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-tree a svg { width: 14px; color: var(--muted); }
+.lib-tree a small { margin-left:auto; color:var(--muted); font-size: 11px; }
+.lib-tree a:hover, .lib-tree summary:hover { background: var(--fill); }
+.lib-tree a[aria-current] { background: var(--orange-soft); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 var(--orange); }
+.lib-tree > details:first-child { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 9px; }
+.lib-tree .lib-hit { display: block; padding: 7px 10px; }
+.lib-hit span, .lib-hit small { display: block; overflow-wrap: anywhere; }
+.lib-tree p { color: var(--muted); padding: 10px; }
+.lib-tools { flex: none; padding: 0 14px 0 20px; min-height: 54px; border-bottom: 1px solid var(--line); gap: 10px; }
+.lib-path { flex: 1; gap: 7px; flex-wrap: wrap; min-width: 0; padding: 9px 0; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
+.lib-path span { color: var(--muted); }
+.lib-path span::after { content: '/'; margin-left: 7px; color: var(--grey-3); }
+.lib-tools button, .lib-actions a, .lib-info button, .lib-info a { font: 600 13px/18px var(--font); color: var(--graphite); padding: 8px; border-radius: 6px; }
+#library :is(.lib-tools,.lib-info) :is(a,button):hover { background: var(--fill); color: var(--ink); }
+.lib-actions .ico, .lib-info .ico { width: 14px; height: 14px; }
+.lib-info { border-top: 1px solid var(--line); min-height: 38px; gap: 6px; padding: 0 12px 0 20px; font-size: 12px; line-height: 18px; color: var(--muted); }
+.lib-info span { margin-right: auto; }
+.lib-reader { position: relative; }
+.lib-reader:focus-visible { outline-offset:-2px; }
+.lib-reader iframe { display: block; border: 0; height: 100%; width: 100%; }
+.lib-reader img { max-width: 100%; margin: auto; }
+.lib-reader .lib-sample, .lib-reader > p { margin: 24px; overflow-wrap: anywhere; }
+#library .lib-browse { display:none; }
+#library .lib-grid.large { position: fixed; inset: 0; width: 100%; height: 100dvh; z-index: 100; grid-template-columns: 1fr; border-radius: 0; }
+.lib-grid.large .lib-files { display: none; }
+
+body:has(.lib-grid.large) { overflow: hidden; }
+#library .next { margin-top: 24px; }
+@media (max-width: 940px) {
+  .lib-tools { flex-wrap: wrap; padding: 6px 10px; gap: 0 4px; }
+  .lib-actions { width: 100%; justify-content: space-between; }
+  .lib-path { padding: 6px 8px; gap: 3px 5px; font-size: 13px; }
+  .lib-info { padding: 2px 8px 2px 14px; gap: 0; }
+}
+@media (max-width: 760px) {
+  #library .frame { padding: 16px 10px 32px; }
+  .lib-grid { grid-template-columns: minmax(0,1fr); position: relative; height: max(420px,calc(100dvh - 167px)); }
+  .lib-title { padding-inline: 6px; margin-bottom: 14px; }
+  .lib-title h1 { font-size: 23px; line-height: 32px; }
+  .lib-links { gap: 12px; font-size: 12px; }
+  .lib-links .btn { padding-inline: 8px; font-size: 12px; }
+  #library .lib-browse { display: flex; background: var(--orange-soft); }
+  .lib-files { display: none; }
+  #library .browsing .lib-files { display: flex; position: absolute; z-index: 6; inset: 49px 0 0; background: var(--page); border: none; border-top: 1px solid var(--line); }
+  .browsing .lib-path { visibility: hidden; max-height: 34px; }
+  .lib-tree summary, .lib-tree a, .lib-tools button, .lib-actions a { min-height: 40px; }
+  .lib-info span { font-size: 11px; }
+}
+@media (max-width: 410px) {
+  .lib-links a:first-child { display: none; }
+  .lib-tools button, .lib-actions a, .lib-info button, .lib-info a { font-size: 12px; padding-inline: 5px; }
+}

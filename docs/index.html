@@ -6,6 +6,8 @@
 <title>Enter AI Deployment Case</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23FFAE35'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/library.css">
+<link rel="stylesheet" href="assets/css/reader.css">
 </head>
 <body class="site">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -18,7 +20,7 @@
 
 <header class="bar">
   <a class="brand" href="#cover">Enter <span class="pipe">|</span> AI Deployment Case</a>
-  <nav class="tabs" aria-label="Tabs"><a href="#report"><span>01</span>Index</a><a href="#run"><span>02</span>Proposed Workflow Instructions</a><a href="#product"><span>03</span>XP Workflow Output</a><a href="#architecture"><span>04</span>Proposed Architecture</a><a href="#appendices"><span>05</span>Appendices</a></nav>
+  <nav class="tabs" aria-label="Tabs"><a href="#report"><span>01</span>Index</a><a href="#run"><span>02</span>Proposed Workflow Instructions</a><a href="#product"><span>03</span>XP Workflow Output</a><a href="#architecture"><span>04</span>Proposed Architecture</a><a href="#appendices"><span>05</span>Appendices</a><a href="#library"><span>06</span>Code Library</a></nav>
 </header>
 
 <main>
@@ -40,6 +42,7 @@
   <li><a href="#product"><span>03</span><b>XP Workflow Output</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
   <li><a href="#architecture"><span>04</span><b>Proposed Architecture</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
   <li><a href="#appendices"><span>05</span><b>Appendices</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+  <li><a href="#library"><span>06</span><b>Code Library</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
 </ol></nav>
 
 <section id="report/requests"><h2>Where Each Request Is Answered</h2>
@@ -47,7 +50,7 @@
     <tr><td data-th="Request">Revised Workflow</td><td data-th="Type">Deliverable</td><td data-th="Where"><a href="#architecture">Proposed Architecture</a> and <a href="#run">Proposed Workflow Instructions</a></td></tr>
     <tr><td data-th="Request">Albert's Monthly Letter</td><td data-th="Type">Deliverable</td><td data-th="Where"><a href="#product">XP Workflow Output</a></td></tr>
     <tr><td data-th="Request">One- to Two-Page Report</td><td data-th="Type">Deliverable</td><td data-th="Where"><a href="assets/report.pdf">Report</a></td></tr>
-    <tr><td data-th="Request">Supporting Code and Files</td><td data-th="Type">Deliverable</td><td data-th="Where"><a href="#run">Proposed Workflow Instructions</a></td></tr>
+    <tr><td data-th="Request">Supporting Code and Files</td><td data-th="Type">Deliverable</td><td data-th="Where"><a href="#library">Code Library</a></td></tr>
     <tr><td data-th="Request">Portfolio Profitability Calculation</td><td data-th="Type">Improvement</td><td data-th="Where"><a href="#appendices/returns">Appendix A2</a></td></tr>
     <tr><td data-th="Request">Buy/Sell Recommendation Logic</td><td data-th="Type">Improvement</td><td data-th="Where"><a href="assets/report.pdf">Report</a></td></tr>
     <tr><td data-th="Request">Automated Formatting</td><td data-th="Type">Improvement</td><td data-th="Where"><a href="#product/letter">Albert's Letter</a></td></tr>
@@ -560,7 +563,7 @@ Ficha do assessor (uso interno): …\run_aOX50b\advisor_sheet\advisor_sheet.pdf<
   <li><a href="#appendices/lessons"><span>A5</span><b>Lessons Learned</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
   <li><a href="#appendices/history"><span>A6</span><b>Test History</b><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></li>
 </ol></nav>
-<nav class="next" aria-label="Other tabs"><a href="#architecture"><small>Previous</small>Proposed Architecture</a></nav>
+<nav class="next" aria-label="Other tabs"><a href="#architecture"><small>Previous</small>Proposed Architecture</a><a class=fwd href="#library"><small>Next</small>Code Library</a></nav>
 </div>
 <div data-page id="appendices/original"><p class="crumb"><a class="back" href="#appendices"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg>Back to Menu</a><span>A1</span></p><h1>Original Workflow Assessment</h1>
   <p>The original workflow has 14 nodes, 13 connections and four calls to <span class="code">gpt-4o-mini</span>. It reads three text files: the account statement, the risk profile and XP's macro report. The price file, a CSV, is not connected to any node. I assessed each node individually, and only then compared my conclusions with those of the AI agents. Every record answers four questions, and its code gives the node type: TX for Text, RF for Read File, PR for Prompt and CH for Chat. The run counts refer to the <a href="#appendices/original-runs">14 runs of 15 December 2026</a>.</p>
@@ -1159,7 +1162,42 @@ Ficha do assessor (uso interno): …\run_aOX50b\advisor_sheet\advisor_sheet.pdf<
 </div>
 </div></div></article>
 
+<article id="library" data-tab="Code Library"><div class="frame"><div class="paper"><div class="lib-title">
+  <h1>Code Library</h1>
+  <div class="lib-links">
+    <a href="https://github.com/IncrementumX/EnterCase" target="_blank" rel="noopener">Repository <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="btn sm solid" href="https://github.com/IncrementumX/EnterCase/archive/refs/heads/main.zip"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download ZIP</a>
+  </div>
+</div>
+<div class="lib-grid">
+  <aside class="lib-files">
+    <label class="lib-search">
+      <svg class="ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.75"/><path d="m10 10 4 4"/></svg>
+      <input type="search" placeholder="Find a file" aria-label="Find a file" autocomplete="off" spellcheck="false">
+    </label>
+    <nav class="lib-tree" aria-label="Project files"></nav>
+  </aside>
+  <div class="lib-panel">
+    <div class="lib-tools">
+      <button type="button" class="lib-browse" aria-expanded="false">Files</button>
+      <div class="lib-path" aria-live="polite"></div>
+      <div class="lib-actions">
+        <button type="button" class="lib-copy">Copy</button>
+        <a class="lib-view" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" class="ico"><use href="#i-out"/></svg></a>
+        <a class="lib-save"><svg aria-hidden="true" class="ico"><use href="#i-down"/></svg>Download</a>
+        <button type="button" class="lib-expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
+      </div>
+    </div>
+    <div class="lib-reader" role="region" aria-label="File preview" tabindex="0"></div>
+    <div class="lib-info"><span></span><a class="lib-open" target="_blank" rel="noopener" hidden>Open PDF <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a><button type="button" class="lib-share">Copy link</button></div>
+  </div>
+</div>
+
+<nav class="next" aria-label="Other tabs"><a href="#appendices"><small>Previous</small>Appendices</a></nav>
+</div></div></article>
 </main>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/reader.js"></script>
+<script src="assets/js/library.js"></script>
 </body>
 </html>
