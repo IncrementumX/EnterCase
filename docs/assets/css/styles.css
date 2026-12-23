@@ -671,3 +671,6 @@ body.site { background: var(--fill); }
   [id="architecture/steps"] th:last-child { width: 142px; }
 }
 @container (min-width: 860px) { [id="architecture/steps"] th:first-child { width: 150px; } }   /* no layer name needs a third line */
+
+/* Product: the advisor sheet says under its title who it is for, in the colours of the stamp printed on it */
+[id="product/sheet"] .use { display: inline-block; padding: 2px 10px; background: var(--orange); color: var(--ink); font-size: 12px; line-height: 20px; font-weight: 600; }
