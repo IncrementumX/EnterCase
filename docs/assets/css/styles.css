@@ -613,3 +613,61 @@ body.site { background: var(--fill); }
 @media (hover: none) and (pointer: coarse) { .wf-x { width: 44px; height: 44px; } .wf-pill, .wf-card { min-height: 44px; } .wf-tray, .wf-side { gap: 8px; } }
 .wf[data-print] .wf-in { width: 990px; }
 @media print { .wf-in { width: 990px; zoom: var(--pz, .58); } .wf-bar, .wf-hint { display: none; } .wf[data-print="layers"], .wf:not([data-ready]) .wf-flow.proposed { break-before: page; } .wf-stk, .wf-open { break-inside: avoid; } .wf * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ---------- Index and menus: the report row, Back to Menu, and the answer to pointer, keyboard and touch ---------- */
+.toc .doc { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 80px; margin: 0; padding: 20px 0; }
+.toc .doc small { text-align: right; }                                  /* until the PDF is there: the same row, and it is not a link */
+.toc .doc .btn { font-style: normal; pointer-events: none; } .toc .doc .btn .ico { width: 16px; height: 16px; stroke-width: 1.5; }
+.toc a { -webkit-tap-highlight-color: transparent; }
+.toc a::before { content: ""; position: absolute; inset: 0 -16px; z-index: -1; border-radius: var(--r-stage); background: var(--fill); opacity: 0; transition: opacity var(--t); }   /* the plate, for every way of pointing */
+.toc a:focus-visible::before, .toc a:active::before { opacity: 1; }
+.toc a:focus-visible { outline: none; } .toc a:focus-visible::before { box-shadow: 0 0 0 2px var(--ink); }   /* the ring goes around the plate, clear of the arrow */
+.toc a:focus-visible .ico, .toc a:active .ico { transform: translateX(4px); }
+.toc a.doc:focus-visible .btn, .toc a.doc:active .btn { background: var(--graphite); border-color: var(--graphite); } .toc a.doc .btn .ico { transform: none; }
+.crumb .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.crumb .back .ico { width: 16px; height: 16px; transform: scaleX(-1); transition: transform var(--t); }
+.next.menu { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; }
+.next.menu a { grid-row: 1; grid-column: 1; } .next.menu .up { grid-column: 2; text-align: center; } .next.menu .fwd { grid-column: 3; justify-self: end; margin-left: 0; }
+.btn:active { background: var(--fill); } .btn.primary:active { background: #F59F1E; border-color: #F59F1E; } .btn.solid:active { background: var(--graphite); border-color: var(--graphite); }
+.tabs a:active, .index a:active { color: var(--ink); }
+.next a:active, .crumb .back:active { text-decoration: underline; text-decoration-color: var(--orange); }
+@media (hover: hover) {
+  .toc a.doc:hover .btn { background: var(--graphite); border-color: var(--graphite); }
+  .crumb .back:hover { text-decoration: underline; text-decoration-color: var(--orange); } .crumb .back:hover .ico { transform: scaleX(-1) translateX(3px); }
+}
+@media (hover: none) and (pointer: coarse) { .next a { min-height: 44px; align-content: center; } }
+@media (max-width: 640px) {
+  .toc .doc { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 64px; padding: 16px 0; } .toc a::before { inset: 0 -8px; }
+  .next.menu { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 16px; } .next.menu a { grid-row: 2; } .next.menu .up { grid-column: 1 / -1; grid-row: 1; text-align: left; } .next.menu .fwd { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc a .ico, .crumb .back .ico { transition: none; } .toc a:hover .ico, .toc a:focus-visible .ico, .toc a:active .ico { transform: none; } .crumb .back:hover .ico { transform: scaleX(-1); }
+}
+
+/* ---------- Original Workflow Assessment: one node record per row, every assessment on the same vertical line ---------- */
+[id="appendices/original"] .cols { grid-template-columns: minmax(0, 1fr); }
+[id="appendices/original"] .cols .tbl { table-layout: fixed; }
+[id="appendices/original"] .cols th:first-child { width: 160px; }
+@media (max-width: 640px) { [id="appendices/original"] .cols th:first-child { width: 112px; } }
+
+/* ---------- Run the Proposed Workflow: the menu in three groups ---------- */
+/* the main path, then the three parts that stand on their own, then the reference: a space opens each group */
+[id^="run"] .index li:has(> :is([href="#run/recorded"], [href="#run/package"])) { margin-top: 16px; }
+
+/* ---------- Test History: on a phone the mark hangs after its number, not over the label ---------- */
+@media (max-width: 640px) {
+  [id^="appendices/history"] .stack .num { position: relative; }
+  [id^="appendices/history"] .stack .num i { left: 100%; }
+}
+
+/* ---------- Architecture: the six columns of Step by Step ---------- */
+/* Layer, Step and the last column, a short result, have a set width; Receives, Returns and Can Stop share the rest in equal parts.
+   With less than 800 px each step is a card, in the rules of this table above */
+@container (min-width: 800px) {
+  [id="architecture/steps"] .tbl { table-layout: fixed; }
+  [id="architecture/steps"] .tbl :is(th, td) { padding-right: 8px; }
+  [id="architecture/steps"] th:first-child { width: 120px; }
+  [id="architecture/steps"] th:nth-child(2) { width: 134px; }
+  [id="architecture/steps"] th:last-child { width: 142px; }
+}
+@container (min-width: 860px) { [id="architecture/steps"] th:first-child { width: 150px; } }   /* no layer name needs a third line */
